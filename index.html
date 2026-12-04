@@ -59,24 +59,24 @@
     const ARCHIVE = 'https://archive.org/download/various-animal-sounds/';
     const ANIMALS = [
       { name: 'Mushuk', emoji: '🐱', file: 'cat-miaw-38311.mp3', alternatives: ['cat-purr-6164.mp3'] },
-      { name: 'It', emoji: '���', file: 'dog-bark-31470.mp3', alternatives: ['dog-29387.mp3', 'barking-3-47779.mp3'] },
-      { name: 'Sigir', emoji: '🐮', file: 'mixkit-cow-moo-1744.mp3', alternatives: ['078921 cow-38460.mp3', 'mixkit-cow-single-moo-1747.mp3'] },
+      { name: 'It', emoji: '🐶', file: 'dog-bark-31470.mp3', alternatives: ['dog-29387.mp3', 'barking-3-47779.mp3'] },
+      { name: 'Sigir', emoji: '🐮', file: 'mixkit-cow-moo-1744.mp3', alternatives: ['mixkit-cow-single-moo-1747.mp3'] },
       { name: 'Qo‘y', emoji: '🐑', file: 'mixkit-sheep-sounds-1741.mp3', alternatives: ['flock-of-sheep-in-park-english-garden-in-munich-19201.mp3'] },
       { name: 'O‘rdak', emoji: '🦆', file: 'mallard-and-mandarin-ducks-with-take-off-24017.mp3' },
       { name: 'Tovuq', emoji: '🐔', file: 'chicken-single-alarm-call-6056.mp3', alternatives: ['mixkit-chicken-hens-clucking-1768.mp3'] },
-      { name: 'Ot', emoji: '🐴', file: 'mixkit-stallion-horse-neigh-1762.mp3', alternatives: ['horse whinnying 1-30890.mp3'] },
-      { name: 'Cho‘chqa', emoji: '🐷', file: 'mixkit-big-pig-grunt-320.mp3', alternatives: ['pig-sound-43195.mp3', '087934 pigs-44503.mp3'] },
+      { name: 'Ot', emoji: '🐴', file: 'mixkit-stallion-horse-neigh-1762.mp3' },
+      { name: 'Cho‘chqa', emoji: '🐷', file: 'mixkit-big-pig-grunt-320.mp3', alternatives: ['pig-sound-43195.mp3'] },
       { name: 'Sher', emoji: '🦁', file: 'lion-roar-6011.mp3', alternatives: ['mixkit-wild-lion-animal-roar-6.mp3'] },
       { name: 'Qurbaqa', emoji: '🐸', file: 'frog-croaks-22312.mp3', alternatives: ['frogs-23022.mp3'] },
       { name: 'Qush', emoji: '🐦', file: 'mixkit-melodic-songbird-chirp-67.mp3' },
       { name: 'Echki', emoji: '🐐', file: 'mixkit-farm-goat-baa-1763.mp3', alternatives: ['mixkit-goat-single-baa-1760.mp3'] },
       { name: 'Xo‘roz', emoji: '🐓', file: 'mixkit-rooster-crowing-in-the-morning-2462.mp3' },
       { name: 'Eshak', emoji: '🫏', file: 'donkey-bray-36757.mp3', alternatives: ['mixkit-donkey-crying-310.mp3'] },
-      { name: 'Fil', emoji: '🐘', file: 'elephant-trumpets-growls-6047.mp3', alternatives: ['mixkit-elephant-trumpet-1677.mp3'] },
-      { name: 'Bo‘ri', emoji: '🐺', sound: 'https://ia800306.us.archive.org/13/items/WolfHowlSoundEffect/WolfHowl.mp3', alternatives: ['https://archive.org/download/animalsounds1/Wolf%20pack%20howls.mp3'] },
-      { name: 'Ayiq', emoji: '🐻', sound: 'https://cdn.pixabay.com/audio/2023/01/16/audio_125b16a3b6.mp3', alternatives: ['https://sounddino.com/static/audio/nature/animals/the_roar_of_a_bear_is_very_close.mp3'] },
-      { name: 'Maymun', emoji: '🐵', sound: 'https://sounddino.com/static/audio/nature/animals/wild_monkey_laugh.mp3', alternatives: ['https://sounddino.com/static/audio/nature/animals/monkey_makes_sounds.mp3', 'https://archive.org/download/MonkeySounds/SQMonkey.mp3'] },
-      { name: 'Tuya', emoji: '🐪', sound: 'https://archive.org/download/SoundIdeasAnimalsBirds/SoundIdeasAnimalsBirds-028-CamelCallGruntsMatingCall.mp3' }
+      { name: 'Fil', emoji: '🐘', file: 'elephant-trumpets-growls-6047.mp3', alternatives: ['https://upload.wikimedia.org/wikipedia/commons/5/5e/Elephant_sound_effect.wav'] },
+      { name: 'Bo‘ri', emoji: '🐺', sound: 'https://upload.wikimedia.org/wikipedia/commons/8/87/Wolf_howls.ogg', alternatives: [] },
+      { name: 'Ayiq', emoji: '🐻', sound: 'https://upload.wikimedia.org/wikipedia/commons/d/db/Grizzly_bear_sound_effect.wav', alternatives: ['https://upload.wikimedia.org/wikipedia/commons/4/41/Yellowstone_sound_library_-_Grizzly_Bears_Roar_-_001.mp3'] },
+      { name: 'Maymun', emoji: '🐵', sound: 'https://archive.org/download/MonkeySounds/SQMonkey.mp3', alternatives: ['https://upload.wikimedia.org/wikipedia/commons/8/81/Mantled_Howler_Monkey_%28Alouatta_palliata%29_%28W_ALOUATTA_PALLIATA_R1_C2%29.ogg'] },
+      { name: 'Tuya', emoji: '🐪', sound: 'https://upload.wikimedia.org/wikipedia/commons/0/0a/IDWIKI-CAMEL.ogg', alternatives: ['https://upload.wikimedia.org/wikipedia/commons/f/f1/En-au-camel.ogg'] }
     ].map(animal => ({
       ...animal,
       sources: [
@@ -234,7 +234,10 @@
         button.classList.add('wrong');
         button.querySelector('.name').textContent = animal.name;
         prompt.textContent = 'Yana bir urinib ko‘ring 🙂';
-        setTimeout(() => button.classList.remove('wrong'), 650);
+        setTimeout(() => {
+          button.classList.remove('wrong');
+          button.querySelector('.name').textContent = '?';
+        }, 650);
       }
     }
 

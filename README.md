@@ -1,70 +1,39 @@
-
 <div align="center">
 
-<img src="icons/icon-192.png" width="96" height="96" alt="Боламга">
+# Hayvonlar ovozi
 
-# Боламга — Болам учун
+Bolalar uchun hayvonlarning rasmlari, ovozlari va “Hayvonni top” o‘yini.
 
-**Боланинг тарбияси ва ҳимояси учун масъул ҳадислар саҳифаси**
-
-[**📖 Очиш → abuyahyo.github.io/bolamga**](https://abuyahyo.github.io/bolamga/)
+[Ilovani ochish](https://abuyahyo.github.io/bolamga/)
 
 </div>
 
----
+## Imkoniyatlar
 
-## ✨ Имкониятлар
+- 19 ta hayvon rasmi va ovozi
+- Har bir ovozni alohida tinglash
+- “Hayvonni top” interaktiv o‘yini
+- Ovozlarni qayta tinglash
+- Mobil qurilmalar va klaviatura bilan foydalanishga moslashgan interfeys
 
-### 👶 Болам учун
-- Боланинг татула ва руҳий тарбияси учун хадислар
-- Болага Ато issmp исмлари
-- Болага Ато issм явуа ёзиш
-
----
-
-## 🚀 Ишга тушириш
+## Ishga tushirish
 
 ```bash
 git clone https://github.com/abuyahyo/bolamga.git
 cd bolamga
-# index.html браузерда очиш етади
+# index.html faylini brauzerda oching
 ```
 
----
+Ovozlar internet orqali uzoq manbalardan yuklanadi.
 
-## 🗂 Лойиҳа тузилиши
+## Tuzilish
 
-| Файл | Вазифаси |
+| Fayl | Vazifasi |
 |------|----------|
-| `index.html` | Бутун илова |
-| `icons/` | Иконкалар |
+| `index.html` | Ilovaning butun interfeysi, o‘yini va ovoz havolalari |
+| `assets/logo.svg` | Ilova logosi |
+| `README.md` | Loyihaga doir ma’lumot |
 
----
+## English
 
-## 🤝 Ҳисса қўшиш
-
-Хатолик топсангиз — [Issue](https://github.com/abuyahyo/bolamga/issues) очанг.
-
----
-
-## 🇬🇧 English
-
-<div align="center">
-
-# Bolamga — For My Child
-
-A curated page on raising a child in Islam: hadiths on upbringing, giving a good name, and supplications for one's child.
-
-</div>
-
-### Features
-- Hadiths on child upbringing and responsibility of parents
-- Guidance on choosing a good name
-- Duas for one's child
-
-### Usage
-```bash
-git clone https://github.com/abuyahyo/bolamga.git
-cd bolamga
-# open index.html in a browser
-```
+Hayvonlar ovozi is a simple Uzbek animal-sounds app for children. It includes 19 animals, an individual sound player, and a “find the animal” quiz. The app is a standalone HTML page and can run directly in a browser.
