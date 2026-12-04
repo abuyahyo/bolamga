@@ -1,70 +1,40 @@
-
 <div align="center">
 
-<img src="icons/icon-192.png" width="96" height="96" alt="Боламга">
+# Bolamga — farzandim uchun
 
-# Боламга — Болам учун
+Farzand tarbiyasi, ota-onaning mas’uliyati, go‘zal ism va farzand uchun duolar haqida Qur’on oyatlari hamda hadis manbalaridan eslatmalar.
 
-**Боланинг тарбияси ва ҳимояси учун масъул ҳадислар саҳифаси**
-
-[**📖 Очиш → abuyahyo.github.io/bolamga**](https://abuyahyo.github.io/bolamga/)
+[Saytni ochish](https://abuyahyo.github.io/bolamga/)
 
 </div>
 
----
+## Imkoniyatlar
 
-## ✨ Имкониятлар
+- Ota-onaning mas’uliyati va farzand tarbiyasi haqida eslatmalar
+- Farzand uchun Qur’ondagi duolar
+- Go‘zal ism tanlashga doir hadis
+- Har bir matn uchun manba havolalari
+- Telefon va kompyuterga mos, alohida o‘rnatish talab qilmaydigan sahifa
 
-### 👶 Болам учун
-- Боланинг татула ва руҳий тарбияси учун хадислар
-- Болага Ато issmp исмлари
-- Болага Ато issм явуа ёзиш
-
----
-
-## 🚀 Ишга тушириш
+## Ishga tushirish
 
 ```bash
 git clone https://github.com/abuyahyo/bolamga.git
 cd bolamga
-# index.html браузерда очиш етади
+# index.html faylini brauzerda oching
 ```
 
----
+Sayt statik HTML/CSS sahifasidan iborat. Qur’on va hadis manbalariga havolalar internet orqali ochiladi.
 
-## 🗂 Лойиҳа тузилиши
+## Loyiha tuzilishi
 
-| Файл | Вазифаси |
+| Fayl | Vazifasi |
 |------|----------|
-| `index.html` | Бутун илова |
-| `icons/` | Иконкалар |
+| `index.html` | Saytning to‘liq sahifasi va uslublari |
+| `README.md` | Loyiha haqida ma’lumot |
 
----
+O‘zbekcha matnlar oyat va hadislarning mazmuniy bayonidir; fatvo o‘rnini bosmaydi. Manbalarni o‘zgartirganda iqtibos va raqamlarini ishonchli nashr bilan tekshiring.
 
-## 🤝 Ҳисса қўшиш
+## English
 
-Хатолик топсангиз — [Issue](https://github.com/abuyahyo/bolamga/issues) очанг.
-
----
-
-## 🇬🇧 English
-
-<div align="center">
-
-# Bolamga — For My Child
-
-A curated page on raising a child in Islam: hadiths on upbringing, giving a good name, and supplications for one's child.
-
-</div>
-
-### Features
-- Hadiths on child upbringing and responsibility of parents
-- Guidance on choosing a good name
-- Duas for one's child
-
-### Usage
-```bash
-git clone https://github.com/abuyahyo/bolamga.git
-cd bolamga
-# open index.html in a browser
-```
+Bolamga is a small Uzbek-language page with Quranic verses and hadith references about parental responsibility, raising children, choosing a good name, and prayers for one's children. The page is a standalone HTML file and works on mobile and desktop. Uzbek renderings are presented as meanings, not as a substitute for scholarly guidance.
