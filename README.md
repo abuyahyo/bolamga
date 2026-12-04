@@ -10,7 +10,7 @@ Bolalar uchun hayvonlarning rasmlari, ovozlari va “Hayvonni top” o‘yini.
 
 ## Imkoniyatlar
 
-- 19 ta hayvon rasmi va ovozi
+- 23 ta hayvon rasmi va ovozi
 - Har bir ovozni alohida tinglash
 - “Hayvonni top” interaktiv o‘yini
 - Ovozlarni qayta tinglash
