@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/bolamga-logo.jpg" width="240" alt="Bolamga">
+
 # Hayvonlar ovozi
 
 Bolalar uchun hayvonlarning rasmlari, ovozlari va “Hayvonni top” o‘yini.
@@ -31,9 +33,9 @@ Ovozlar internet orqali uzoq manbalardan yuklanadi.
 | Fayl | Vazifasi |
 |------|----------|
 | `index.html` | Ilovaning butun interfeysi, o‘yini va ovoz havolalari |
-| `assets/logo.svg` | Ilova logosi |
+| `assets/bolamga-logo.jpg` | Bolamga logosi |
 | `README.md` | Loyihaga doir ma’lumot |
 
 ## English
 
-Hayvonlar ovozi is a simple Uzbek animal-sounds app for children. It includes 19 animals, an individual sound player, and a “find the animal” quiz. The app is a standalone HTML page and can run directly in a browser.
+Hayvonlar ovozi is a simple Uzbek animal-sounds app for children. It includes 27 animals, an individual sound player, and a “find the animal” quiz. The app is a standalone HTML page and can run directly in a browser.
