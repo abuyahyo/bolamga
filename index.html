@@ -1,129 +1,266 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="Farzand tarbiyasi, ota-onaning mas’uliyati, go‘zal ism va farzand uchun duolar haqida Qur’on oyatlari va hadislar.">
-  <title>Bolamga — farzand tarbiyasi va duolar</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8df">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <title>Hayvonlar ovozi 🐾</title>
   <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #23352d;
-      background: #f7f5ef;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      --green: #245c45;
-      --green-dark: #194733;
-      --muted: #64736a;
-      --paper: #fffefa;
-      --line: #e4e9e1;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
-    body { margin: 0; min-width: 320px; }
-    a { color: var(--green); }
-    a:focus-visible { outline: 3px solid #d5a94d; outline-offset: 3px; border-radius: 4px; }
-    .wrap { width: min(100% - 32px, 920px); margin-inline: auto; }
-    header { padding: 46px 0 30px; text-align: center; }
-    .mark { display: inline-grid; place-items: center; width: 58px; height: 58px; margin-bottom: 12px; border-radius: 19px; background: #e5eee5; font-size: 30px; }
-    h1 { margin: 0; color: var(--green-dark); font-size: clamp(2rem, 7vw, 3.25rem); letter-spacing: -.045em; }
-    .lead { max-width: 630px; margin: 12px auto 0; color: var(--muted); font-size: clamp(1rem, 3vw, 1.15rem); line-height: 1.7; }
-    nav { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; margin-top: 24px; }
-    nav a { padding: 9px 14px; border: 1px solid #dce5dc; border-radius: 999px; background: var(--paper); color: var(--green-dark); font-size: .94rem; font-weight: 650; text-decoration: none; }
-    nav a:hover { background: #eaf1e9; }
-    main { padding-bottom: 32px; }
-    .intro { margin: 8px 0 18px; padding: 20px 22px; border-left: 4px solid #91aa7f; border-radius: 12px; background: #edf2e8; color: #36493c; line-height: 1.7; }
-    section { margin: 18px 0; padding: clamp(20px, 5vw, 32px); border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 5px 20px #26392b08; }
-    h2 { margin: 0 0 8px; color: var(--green-dark); font-size: clamp(1.35rem, 4vw, 1.8rem); letter-spacing: -.02em; }
-    .section-note { margin: 0 0 20px; color: var(--muted); line-height: 1.65; }
-    .item { padding: 18px 0; border-top: 1px solid var(--line); }
-    .item:first-of-type { border-top: 0; }
-    h3 { margin: 0 0 8px; font-size: 1.08rem; }
-    p { line-height: 1.75; }
-    .item p { margin: 8px 0; }
-    .arabic { margin: 14px 0; color: #243f31; font-family: "Noto Naskh Arabic", "Amiri", serif; font-size: clamp(1.55rem, 5vw, 2rem); line-height: 2; text-align: right; }
-    .transliteration { color: #405649; font-style: italic; }
-    .source { color: var(--muted); font-size: .9rem; }
-    .source a { text-underline-offset: 3px; }
-    .note { padding: 13px 15px; border-radius: 10px; background: #f4f6f1; color: #536258; font-size: .92rem; line-height: 1.65; }
-    footer { padding: 16px 0 32px; color: var(--muted); font-size: .9rem; line-height: 1.7; text-align: center; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    :root { color-scheme: light; font-family: "Trebuchet MS", system-ui, sans-serif; background: #fff8df; color: #263238; }
+    * { box-sizing: border-box; touch-action: manipulation; }
+    body { min-height: 100vh; margin: 0; background: radial-gradient(ellipse at top, #e1f7d5 0, #fff8df 55%, #ffefd2 100%); }
+    main { width: min(100%, 960px); margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
+    header { text-align: center; padding: 8px 0 16px; }
+    .title-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .app-logo { width: clamp(38px, 8vw, 52px); height: auto; border-radius: 18px; box-shadow: 0 6px 18px rgba(9, 76, 42, 0.18); }
+    h1 { margin: 0; color: #287a49; font-size: clamp(27px, 7vw, 40px); line-height: 1.15; }
+    .hint { margin: 9px 0 0; color: #53665b; font-size: clamp(16px, 4vw, 19px); }
+    .toolbar { display: flex; justify-content: center; gap: 12px; margin: 14px 0 12px; flex-wrap: wrap; }
+    .mode-button { min-height: 48px; border: 0; border-radius: 999px; padding: 11px 20px; background: #287a49; color: #fff; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #1d5d39; -webkit-tap-highlight-color: transparent; }
+    .mode-button.secondary { background: #ffb703; color: #342900; box-shadow: 0 4px 0 #d89200; }
+    .mode-button:active { transform: translateY(2px); }
+    #game-prompt { min-height: 36px; margin: 8px 0 12px; text-align: center; color: #295b35; font-size: clamp(19px, 5vw, 26px); font-weight: 800; }
+    #grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .animal { min-height: clamp(132px, 27vw, 174px); padding: 12px 6px; border: 0; border-radius: 23px; background: #fff; box-shadow: 0 5px 0 #dce8d5, 0 8px 18px #3b553018; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .08s ease, filter .2s ease; -webkit-tap-highlight-color: transparent; }
+    .animal:active, .animal.playing { transform: scale(.96); background: #fff1a8; box-shadow: 0 2px 0 #dfcf86; }
+    .animal:focus-visible, .mode-button:focus-visible { outline: 4px solid #287a49; outline-offset: 3px; }
+    .animal:focus:not(:focus-visible), .mode-button:focus:not(:focus-visible) { outline: none; }
+    .animal.correct { background: #d7f6d8; box-shadow: 0 5px 0 #a6d9a8; }
+    .animal.wrong { background: #ffe0dc; box-shadow: 0 5px 0 #e9b5ae; }
+    .picture { font-size: clamp(58px, 15vw, 88px); line-height: 1.05; }
+    .name { font-size: clamp(18px, 4.5vw, 23px); font-weight: 800; }
+    .status-note { margin: 12px 0 0; color: #8a3c22; text-align: center; font-weight: 700; }
+    footer { padding: 20px 4px 4px; text-align: center; color: #66776a; font-size: 15px; line-height: 1.5; }
+    @media (min-width: 560px) { #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; } }
+    @media (min-width: 800px) { #grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <div class="mark" aria-hidden="true">🌱</div>
-    <h1>Bolamga</h1>
-    <p class="lead">Farzand — omonat. Uning tarbiyasi, go‘zal ism va haqqiga qilinadigan duolar haqida Qur’on oyatlari va hadislardan eslatmalar.</p>
-    <nav aria-label="Sahifa bo‘limlari">
-      <a href="#masuliyat">Mas’uliyat</a>
-      <a href="#tarbiya">Tarbiyadan</a>
-      <a href="#duolar">Duolar</a>
-      <a href="#ism">Go‘zal ism</a>
-    </nav>
-  </header>
-
-  <main class="wrap">
-    <p class="intro">Bu sahifa ota-onalarga foydali eslatma sifatida tayyorlandi. Keltirilgan o‘zbekcha matnlar oyat va hadislarning mazmuniy bayonidir; hukm yoki fatvo o‘rnini bosmaydi.</p>
-
-    <section id="masuliyat">
-      <h2>Ota-onaning mas’uliyati</h2>
-      <p class="section-note">Farzandga mehr ko‘rsatish bilan birga, unga yaxshi namuna bo‘lish va to‘g‘ri yo‘lni muloyimlik bilan o‘rgatish ham muhim.</p>
-      <article class="item">
-        <h3>Har kim o‘z omonati uchun javobgar</h3>
-        <p>Rasululloh ﷺ har bir kishi mas’ul ekanini, ota-ona esa o‘z oilasi va farzandlari uchun javobgar ekanini bildirganlar.</p>
-        <p class="source">Sahih al-Buxoriy, 893; Sahih Muslim, 1829a. <a href="https://sunnah.com/bukhari:893">Buxoriy</a> · <a href="https://sunnah.com/muslim:1829a">Muslim</a></p>
-      </article>
-    </section>
-
-    <section id="tarbiya">
-      <h2>Go‘zal tarbiyadan</h2>
-      <p class="section-note">Luqmon alayhissalomning o‘g‘liga qilgan nasihatlarida e’tiqod, ibodat va odob birga zikr qilinadi.</p>
-      <article class="item">
-        <h3>Hikmat bilan nasihat</h3>
-        <p>Luqmon o‘g‘liga Allohga shirk keltirmaslikni uqtiradi. Keyingi oyatlarda namozni ado etish, yaxshilikka chaqirish, yomonlikdan qaytarish va sabr qilishga undaydi.</p>
-        <p class="source">Qur’on, Luqmon surasi, 13 va 17-oyatlar. <a href="https://quran.com/31/13">13-oyat</a> · <a href="https://quran.com/31/17">17-oyat</a></p>
-      </article>
-      <article class="item">
-        <h3>Rivoyat darajasiga e’tibor</h3>
-        <p>Jomi’ at-Termiziyda ota farzandiga go‘zal odobdan yaxshiroq hadya bera olmasligi haqidagi rivoyat keltirilgan. Biroq manbada bu rivoyat Darussalam bahosi bo‘yicha zaif deb ko‘rsatilgan; shu sababli uni sahih hadis sifatida taqdim etmaymiz.</p>
-        <p class="source">Jomi’ at-Termiziy, 1952. <a href="https://sunnah.com/tirmidhi:1952">Rivoyat va bahosi</a></p>
-      </article>
-    </section>
-
-    <section id="duolar">
-      <h2>Farzand uchun duolar</h2>
-      <p class="section-note">Qur’onda solih zurriyot va ko‘z quvonchi bo‘ladigan oila uchun qilingan duolar keltirilgan.</p>
-      <article class="item">
-        <h3>Zurriyotni ko‘z quvonchi qilish so‘rovi</h3>
-        <p class="arabic" lang="ar" dir="rtl">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p>
-        <p class="transliteration">Robbanaa hab lanaa min azwaajinaa wa zurriyyaatinaa qurrata a’yunin waj’alnaa lil-muttaqiina imaamaa.</p>
-        <p>“Robbimiz, juftlarimiz va zurriyotlarimizni ko‘z quvonchimiz qilgin hamda bizni taqvodorlarga peshvo etgin.”</p>
-        <p class="source">Qur’on, Furqon surasi, 74-oyat. <a href="https://quran.com/25/74">Oyat manbasi</a></p>
-      </article>
-      <article class="item">
-        <h3>Pok zurriyot so‘rab qilingan duo</h3>
-        <p class="arabic" lang="ar" dir="rtl">رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ</p>
-        <p class="transliteration">Robbi hab lii min ladunka zurriyyatan tayyibatan innaka samii’ud-du’aa.</p>
-        <p>“Robbim, menga O‘z huzuringdan pok zurriyot ato et. Albatta, Sen duoni eshituvchisan.”</p>
-        <p class="source">Qur’on, Oli Imron surasi, 38-oyat. <a href="https://quran.com/3/38">Oyat manbasi</a></p>
-      </article>
-      <p class="note">Duolar Qur’on oyatlarining mazmuniy tarjimasi va o‘qishga qulay transliteratsiyasi bilan berildi. Tilovatda arabcha matnni ishonchli mushafdan tekshirish tavsiya etiladi.</p>
-    </section>
-
-    <section id="ism">
-      <h2>Farzandga go‘zal ism qo‘yish</h2>
-      <p class="section-note">Ism tanlashda ma’nosiga e’tibor berish yaxshi. Ismning yozilishi va talaffuzini oiladagi tilga mos ravishda tekshirib oling.</p>
-      <article class="item">
-        <h3>Allohga eng mahbub ismlardan</h3>
-        <p>Hadisda Allohga eng mahbub ismlar Abdulloh va Abdurahmon ekani bayon qilingan.</p>
-        <p class="source">Sahih Muslim, 2132. <a href="https://sunnah.com/muslim:2132">Hadis manbasi</a></p>
-      </article>
-    </section>
+  <main>
+    <header>
+      <div class="title-row">
+        <img class="app-logo" src="assets/logo.svg" alt="Hayvonlar ovozi logo">
+        <h1>🐾 Hayvonlar ovozi</h1>
+      </div>
+      <p class="hint">Hayvon rasmini bosing — ovozini eshiting!</p>
+      <div class="toolbar">
+        <button id="game-toggle" class="mode-button" type="button">🎮 Hayvonni top</button>
+        <button id="repeat-sound" class="mode-button secondary" type="button" hidden>🔊 Yana eshit</button>
+      </div>
+    </header>
+    <p id="game-prompt" aria-live="polite"></p>
+    <section id="grid" aria-label="Hayvonlar"></section>
+    <p id="status" class="status-note" role="status" hidden></p>
+    <footer>19 ta hayvon ovozi. Eshitish uchun internet kerak 🔊</footer>
   </main>
+  <script>
+    const ARCHIVE = 'https://archive.org/download/various-animal-sounds/';
+    const ANIMALS = [
+      { name: 'Mushuk', emoji: '🐱', file: 'cat-miaw-38311.mp3', alternatives: ['cat-purr-6164.mp3'] },
+      { name: 'It', emoji: '���', file: 'dog-bark-31470.mp3', alternatives: ['dog-29387.mp3', 'barking-3-47779.mp3'] },
+      { name: 'Sigir', emoji: '🐮', file: 'mixkit-cow-moo-1744.mp3', alternatives: ['078921 cow-38460.mp3', 'mixkit-cow-single-moo-1747.mp3'] },
+      { name: 'Qo‘y', emoji: '🐑', file: 'mixkit-sheep-sounds-1741.mp3', alternatives: ['flock-of-sheep-in-park-english-garden-in-munich-19201.mp3'] },
+      { name: 'O‘rdak', emoji: '🦆', file: 'mallard-and-mandarin-ducks-with-take-off-24017.mp3' },
+      { name: 'Tovuq', emoji: '🐔', file: 'chicken-single-alarm-call-6056.mp3', alternatives: ['mixkit-chicken-hens-clucking-1768.mp3'] },
+      { name: 'Ot', emoji: '🐴', file: 'mixkit-stallion-horse-neigh-1762.mp3', alternatives: ['horse whinnying 1-30890.mp3'] },
+      { name: 'Cho‘chqa', emoji: '🐷', file: 'mixkit-big-pig-grunt-320.mp3', alternatives: ['pig-sound-43195.mp3', '087934 pigs-44503.mp3'] },
+      { name: 'Sher', emoji: '🦁', file: 'lion-roar-6011.mp3', alternatives: ['mixkit-wild-lion-animal-roar-6.mp3'] },
+      { name: 'Qurbaqa', emoji: '🐸', file: 'frog-croaks-22312.mp3', alternatives: ['frogs-23022.mp3'] },
+      { name: 'Qush', emoji: '🐦', file: 'mixkit-melodic-songbird-chirp-67.mp3' },
+      { name: 'Echki', emoji: '🐐', file: 'mixkit-farm-goat-baa-1763.mp3', alternatives: ['mixkit-goat-single-baa-1760.mp3'] },
+      { name: 'Xo‘roz', emoji: '🐓', file: 'mixkit-rooster-crowing-in-the-morning-2462.mp3' },
+      { name: 'Eshak', emoji: '🫏', file: 'donkey-bray-36757.mp3', alternatives: ['mixkit-donkey-crying-310.mp3'] },
+      { name: 'Fil', emoji: '🐘', file: 'elephant-trumpets-growls-6047.mp3', alternatives: ['mixkit-elephant-trumpet-1677.mp3'] },
+      { name: 'Bo‘ri', emoji: '🐺', sound: 'https://ia800306.us.archive.org/13/items/WolfHowlSoundEffect/WolfHowl.mp3', alternatives: ['https://archive.org/download/animalsounds1/Wolf%20pack%20howls.mp3'] },
+      { name: 'Ayiq', emoji: '🐻', sound: 'https://cdn.pixabay.com/audio/2023/01/16/audio_125b16a3b6.mp3', alternatives: ['https://sounddino.com/static/audio/nature/animals/the_roar_of_a_bear_is_very_close.mp3'] },
+      { name: 'Maymun', emoji: '🐵', sound: 'https://sounddino.com/static/audio/nature/animals/wild_monkey_laugh.mp3', alternatives: ['https://sounddino.com/static/audio/nature/animals/monkey_makes_sounds.mp3', 'https://archive.org/download/MonkeySounds/SQMonkey.mp3'] },
+      { name: 'Tuya', emoji: '🐪', sound: 'https://archive.org/download/SoundIdeasAnimalsBirds/SoundIdeasAnimalsBirds-028-CamelCallGruntsMatingCall.mp3' }
+    ].map(animal => ({
+      ...animal,
+      sources: [
+        animal.sound || ARCHIVE + encodeURIComponent(animal.file),
+        ...(animal.alternatives || []).map(source => source.startsWith('http') ? source : ARCHIVE + encodeURIComponent(source))
+      ]
+    }));
 
-  <footer class="wrap">Manbalar: Qur’on oyatlari va hadis to‘plamlari. Alloh farzandlarimizni solih va ko‘z quvonchimiz qilsin.</footer>
+    const grid = document.getElementById('grid');
+    const status = document.getElementById('status');
+    const prompt = document.getElementById('game-prompt');
+    const gameToggle = document.getElementById('game-toggle');
+    const repeatButton = document.getElementById('repeat-sound');
+    const audioCache = new Map();
+    let gameMode = false;
+    let currentRound = null;
+    let currentAudio = null;
+    let currentButton = null;
+    let advanceTimer = null;
+    let playbackToken = 0;
+
+    function getAudio(source) {
+      let audio = audioCache.get(source);
+      if (!audio) {
+        audio = new Audio();
+        audio.preload = 'auto';
+        audio.src = source;
+        audio.load();
+        audioCache.set(source, audio);
+      }
+      return audio;
+    }
+
+    function preloadAnimal(animal) {
+      getAudio(animal.sources[0]);
+    }
+
+    const soundObserver = 'IntersectionObserver' in window
+      ? new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            preloadAnimal(entry.target.animalData);
+            soundObserver.unobserve(entry.target);
+          });
+        }, { rootMargin: '300px 0px' })
+      : null;
+
+    function prepareButton(button, animal) {
+      button.animalData = animal;
+      if (soundObserver) soundObserver.observe(button);
+      else preloadAnimal(animal);
+      button.addEventListener('pointerenter', () => preloadAnimal(animal), { once: true });
+      button.addEventListener('focus', () => preloadAnimal(animal), { once: true });
+    }
+
+    function stopAudio() {
+      playbackToken++;
+      if (currentAudio) {
+        currentAudio.pause();
+        try { currentAudio.currentTime = 0; } catch (_) {}
+        currentAudio = null;
+      }
+      if (currentButton) currentButton.classList.remove('playing');
+      currentButton = null;
+    }
+
+    function playSource(animal, button, sourceIndex, token) {
+      if (token !== playbackToken) return;
+      const audio = getAudio(animal.sources[sourceIndex]);
+      try { audio.currentTime = 0; } catch (_) {}
+      currentAudio = audio;
+      currentButton = button;
+      if (button) button.classList.add('playing');
+      let handled = false;
+      const onFailure = () => {
+        if (handled || token !== playbackToken) return;
+        handled = true;
+        if (button) button.classList.remove('playing');
+        if (currentAudio === audio) { currentAudio = null; currentButton = null; }
+        if (sourceIndex + 1 < animal.sources.length) {
+          playSource(animal, button, sourceIndex + 1, token);
+        } else {
+          status.textContent = `“${animal.name}” ovozi hozir yuklanmadi. Internetni tekshirib, keyinroq urinib ko‘ring.`;
+          status.hidden = false;
+        }
+      };
+      audio.addEventListener('ended', () => {
+        if (button) button.classList.remove('playing');
+        if (currentAudio === audio) { currentAudio = null; currentButton = null; }
+      }, { once: true });
+      audio.addEventListener('error', onFailure, { once: true });
+      audio.play().catch(onFailure);
+    }
+
+    function playAnimal(animal, button = null) {
+      stopAudio();
+      status.hidden = true;
+      status.textContent = '';
+      playSource(animal, button, 0, playbackToken);
+    }
+
+    function renderList() {
+      grid.replaceChildren();
+      ANIMALS.forEach(animal => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'animal';
+        button.setAttribute('aria-label', animal.name + ' ovozini eshitish');
+        button.innerHTML = `<span class="picture" aria-hidden="true">${animal.emoji}</span><span class="name">${animal.name}</span>`;
+        prepareButton(button, animal);
+        button.addEventListener('click', () => playAnimal(animal, button));
+        grid.appendChild(button);
+      });
+    }
+
+    function shuffle(items) {
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      return items;
+    }
+
+    function startRound() {
+      clearTimeout(advanceTimer);
+      stopAudio();
+      const correct = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
+      const choices = shuffle([correct, ...shuffle(ANIMALS.filter(a => a !== correct)).slice(0, 3)]);
+      currentRound = { correct, answered: false };
+      prompt.textContent = 'Qaysi hayvonning ovozi?';
+      grid.replaceChildren();
+      choices.forEach(animal => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'animal';
+        button.setAttribute('aria-label', 'Hayvonni tanlang');
+        button.innerHTML = `<span class="picture" aria-hidden="true">${animal.emoji}</span><span class="name">?</span>`;
+        prepareButton(button, animal);
+        button.addEventListener('click', () => chooseAnimal(animal, button));
+        grid.appendChild(button);
+      });
+      playAnimal(correct);
+    }
+
+    function chooseAnimal(animal, button) {
+      if (!currentRound || currentRound.answered) return;
+      if (animal === currentRound.correct) {
+        currentRound.answered = true;
+        button.classList.add('correct');
+        button.querySelector('.name').textContent = animal.name;
+        grid.querySelectorAll('button').forEach(item => item.disabled = true);
+        prompt.textContent = 'Barakalla! To‘g‘ri topdingiz! 🎉';
+        advanceTimer = setTimeout(startRound, 1300);
+      } else {
+        button.classList.add('wrong');
+        button.querySelector('.name').textContent = animal.name;
+        prompt.textContent = 'Yana bir urinib ko‘ring 🙂';
+        setTimeout(() => button.classList.remove('wrong'), 650);
+      }
+    }
+
+    gameToggle.addEventListener('click', () => {
+      gameMode = !gameMode;
+      clearTimeout(advanceTimer);
+      stopAudio();
+      if (gameMode) {
+        gameToggle.textContent = '🏠 Hayvonlar ro‘yxati';
+        repeatButton.hidden = false;
+        startRound();
+      } else {
+        gameToggle.textContent = '🎮 Hayvonni top';
+        repeatButton.hidden = true;
+        currentRound = null;
+        prompt.textContent = '';
+        status.hidden = true;
+        renderList();
+      }
+    });
+
+    repeatButton.addEventListener('click', () => {
+      if (gameMode && currentRound) playAnimal(currentRound.correct);
+    });
+
+    renderList();
+  </script>
 </body>
 </html>

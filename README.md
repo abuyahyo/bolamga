@@ -1,40 +1,70 @@
+
 <div align="center">
 
-# Bolamga — farzandim uchun
+<img src="icons/icon-192.png" width="96" height="96" alt="Боламга">
 
-Farzand tarbiyasi, ota-onaning mas’uliyati, go‘zal ism va farzand uchun duolar haqida Qur’on oyatlari hamda hadis manbalaridan eslatmalar.
+# Боламга — Болам учун
 
-[Saytni ochish](https://abuyahyo.github.io/bolamga/)
+**Боланинг тарбияси ва ҳимояси учун масъул ҳадислар саҳифаси**
+
+[**📖 Очиш → abuyahyo.github.io/bolamga**](https://abuyahyo.github.io/bolamga/)
 
 </div>
 
-## Imkoniyatlar
+---
 
-- Ota-onaning mas’uliyati va farzand tarbiyasi haqida eslatmalar
-- Farzand uchun Qur’ondagi duolar
-- Go‘zal ism tanlashga doir hadis
-- Har bir matn uchun manba havolalari
-- Telefon va kompyuterga mos, alohida o‘rnatish talab qilmaydigan sahifa
+## ✨ Имкониятлар
 
-## Ishga tushirish
+### 👶 Болам учун
+- Боланинг татула ва руҳий тарбияси учун хадислар
+- Болага Ато issmp исмлари
+- Болага Ато issм явуа ёзиш
+
+---
+
+## 🚀 Ишга тушириш
 
 ```bash
 git clone https://github.com/abuyahyo/bolamga.git
 cd bolamga
-# index.html faylini brauzerda oching
+# index.html браузерда очиш етади
 ```
 
-Sayt statik HTML/CSS sahifasidan iborat. Qur’on va hadis manbalariga havolalar internet orqali ochiladi.
+---
 
-## Loyiha tuzilishi
+## 🗂 Лойиҳа тузилиши
 
-| Fayl | Vazifasi |
+| Файл | Вазифаси |
 |------|----------|
-| `index.html` | Saytning to‘liq sahifasi va uslublari |
-| `README.md` | Loyiha haqida ma’lumot |
+| `index.html` | Бутун илова |
+| `icons/` | Иконкалар |
 
-O‘zbekcha matnlar oyat va hadislarning mazmuniy bayonidir; fatvo o‘rnini bosmaydi. Manbalarni o‘zgartirganda iqtibos va raqamlarini ishonchli nashr bilan tekshiring.
+---
 
-## English
+## 🤝 Ҳисса қўшиш
 
-Bolamga is a small Uzbek-language page with Quranic verses and hadith references about parental responsibility, raising children, choosing a good name, and prayers for one's children. The page is a standalone HTML file and works on mobile and desktop. Uzbek renderings are presented as meanings, not as a substitute for scholarly guidance.
+Хатолик топсангиз — [Issue](https://github.com/abuyahyo/bolamga/issues) очанг.
+
+---
+
+## 🇬🇧 English
+
+<div align="center">
+
+# Bolamga — For My Child
+
+A curated page on raising a child in Islam: hadiths on upbringing, giving a good name, and supplications for one's child.
+
+</div>
+
+### Features
+- Hadiths on child upbringing and responsibility of parents
+- Guidance on choosing a good name
+- Duas for one's child
+
+### Usage
+```bash
+git clone https://github.com/abuyahyo/bolamga.git
+cd bolamga
+# open index.html in a browser
+```
