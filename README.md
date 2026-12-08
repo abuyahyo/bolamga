@@ -12,7 +12,7 @@ Bolalar uchun hayvonlarning rasmlari, ovozlari va “Hayvonni top” o‘yini.
 
 ## Imkoniyatlar
 
-- 27 ta hayvon rasmi va ovozi
+- 33 ta hayvon rasmi va ovozi
 - Har bir ovozni alohida tinglash
 - “Hayvonni top” interaktiv o‘yini
 - Ovozlarni qayta tinglash
@@ -38,4 +38,4 @@ Ovozlar internet orqali uzoq manbalardan yuklanadi.
 
 ## English
 
-Hayvonlar ovozi is a simple Uzbek animal-sounds app for children. It includes 27 animals, an individual sound player, and a “find the animal” quiz. The app is a standalone HTML page and can run directly in a browser.
+Hayvonlar ovozi is a simple Uzbek animal-sounds app for children. It includes 33 animals, an individual sound player, and a “find the animal” quiz. The app is a standalone HTML page and can run directly in a browser.
