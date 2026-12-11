@@ -22,7 +22,7 @@ Ilova qobig‘i (sahifa, ikonkalar) oflayn saqlanadi; hayvon ovozlari esa intern
 
 ## Imkoniyatlar
 
-- 33 ta hayvon rasmi va ovozi
+- 39 ta hayvon rasmi va ovozi
 - Har bir ovozni alohida tinglash
 - “Hayvonni top” interaktiv o‘yini
 - Ovozlarni qayta tinglash
