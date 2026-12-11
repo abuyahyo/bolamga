@@ -10,6 +10,16 @@ Bolalar uchun hayvonlarning rasmlari, ovozlari va “Hayvonni top” o‘yini.
 
 </div>
 
+## Bosh ekranga o‘rnatish (PWA)
+
+Sayt PWA sifatida ishlaydi — uni telefonning bosh ekraniga ilova ko‘rinishida o‘rnatish mumkin:
+
+1. Chrome bilan [abuyahyo.github.io/bolamga](https://abuyahyo.github.io/bolamga/) saytini oching.
+2. Brauzer menyusi (⋮) → **“Ilovani o‘rnatish”** yoki **“Bosh ekranga qo‘shish”**.
+3. Tasdiqlang — “Bolamga” ikonkasi bosh ekranda paydo bo‘ladi va to‘liq ekranda ochiladi.
+
+Ilova qobig‘i (sahifa, ikonkalar) oflayn saqlanadi; hayvon ovozlari esa internet orqali yuklanadi.
+
 ## Imkoniyatlar
 
 - 33 ta hayvon rasmi va ovozi
