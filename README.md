@@ -24,7 +24,7 @@ Ilova qobig‘i (sahifa, ikonkalar) oflayn saqlanadi; hayvon ovozlari esa intern
 
 - Hayvonlar va boshqa real ovoz kategoriyalari
 - Har bir ovozni alohida tinglash
-- “Hayvonni top” interaktiv o‘yini
+- “Ovozni top” interaktiv o‘yini
 - Ovozlarni qayta tinglash
 - Mobil qurilmalar va klaviatura bilan foydalanishga moslashgan interfeys
 

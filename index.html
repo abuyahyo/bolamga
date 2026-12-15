@@ -49,11 +49,11 @@
   <main>
     <header>
       <div class="title-row">
-        <h1>🐾 Hayvonlar ovozi</h1>
+        <h1>🐾 Ovozlar</h1>
       </div>
       <p class="hint">Rasmni bosing — ovozini eshiting!</p>
       <div class="toolbar">
-        <button id="game-toggle" class="mode-button" type="button">🎮 Hayvonni top</button>
+        <button id="game-toggle" class="mode-button" type="button">🎮 Ovozni top</button>
         <button id="repeat-sound" class="mode-button secondary" type="button" hidden>🔊 Yana eshit</button>
       </div>
       <div id="category-toolbar" class="toolbar" aria-label="Ovozlar turkumi"></div>
@@ -314,11 +314,11 @@
       clearTimeout(advanceTimer);
       stopAudio();
       if (gameMode) {
-        gameToggle.textContent = '🏠 Hayvonlar ro‘yxati';
+        gameToggle.textContent = '🏠 Ovozlar ro‘yxati';
         repeatButton.hidden = false;
         startRound();
       } else {
-        gameToggle.textContent = '🎮 Hayvonni top';
+        gameToggle.textContent = '🎮 Ovozni top';
         repeatButton.hidden = true;
         currentRound = null;
         prompt.textContent = '';

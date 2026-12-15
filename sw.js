@@ -1,4 +1,4 @@
-// Bolamga — Hayvonlar ovozi service worker.
+// Bolamga — Ovozlar olami service worker.
 // Caches the app shell (page, manifest, icons) so the app opens offline.
 // Animal sounds stay on the network: they come from other sites and are too
 // large to cache here.
