@@ -2,9 +2,9 @@
 
 <img src="assets/bolamga-logo.jpg" width="240" alt="Bolamga">
 
-# Ovozlar olami — Bolamga
+# Hayvonlar ovozi — Bolamga
 
-Bolalar uchun hayvonlar, mashinalar, chaqaloq, tabiat, uy-ro‘zg‘or va musiqa ovozlari.
+Bolalar uchun hayvonlarning rasmlari, ovozlari va “Hayvonni top” o‘yini.
 
 [Ilovani ochish](https://abuyahyo.github.io/bolamga/)
 
@@ -22,8 +22,7 @@ Ilova qobig‘i (sahifa, ikonkalar) oflayn saqlanadi; hayvon ovozlari esa intern
 
 ## Imkoniyatlar
 
-- Ko‘p ovozli kategoriyalar
-- Mashinalar, tabiat, chaqaloq, uy-ro‘zg‘or va musiqa
+- Ko‘p hayvon rasmi va ovozi
 - Har bir ovozni alohida tinglash
 - “Hayvonni top” interaktiv o‘yini
 - Ovozlarni qayta tinglash

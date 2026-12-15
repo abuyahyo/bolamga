@@ -1,7 +1,7 @@
 {
-  "name": "Ovozlar olami — Bolamga",
+  "name": "Hayvonlar ovozi — Bolamga",
   "short_name": "Bolamga",
-  "description": "Bolalar uchun hayvonlar, mashinalar, tabiat, chaqaloq va musiqa ovozlari.",
+  "description": "Bolalar uchun hayvonlarning rasmlari, ovozlari va “Hayvonni top” o‘yini.",
   "lang": "uz",
   "start_url": "./index.html",
   "scope": "./",
