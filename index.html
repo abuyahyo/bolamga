@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Bolamga">
-  <title>Hayvonlar ovozi 🐾</title>
+  <title>Bolamga — Ovozlar olami 🐾</title>
   <style>
     :root { color-scheme: light; font-family: "Trebuchet MS", system-ui, sans-serif; background: #fff8df; color: #263238; }
     * { box-sizing: border-box; touch-action: manipulation; }
@@ -22,6 +22,9 @@
     h1 { margin: 0; color: #287a49; font-size: clamp(27px, 7vw, 40px); line-height: 1.15; }
     .hint { margin: 9px 0 0; color: #53665b; font-size: clamp(16px, 4vw, 19px); }
     .toolbar { display: flex; justify-content: center; gap: 12px; margin: 14px 0 12px; flex-wrap: wrap; }
+    #category-toolbar { margin: 0 0 12px; }
+    .category-button { min-height: 42px; border: 2px solid #287a49; border-radius: 999px; padding: 8px 15px; background: #fff; color: #287a49; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .category-button.active { background: #287a49; color: #fff; }
     .mode-button { min-height: 48px; border: 0; border-radius: 999px; padding: 11px 20px; background: #287a49; color: #fff; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #1d5d39; -webkit-tap-highlight-color: transparent; }
     .mode-button.secondary { background: #ffb703; color: #342900; box-shadow: 0 4px 0 #d89200; }
     .mode-button:active { transform: translateY(2px); }
@@ -48,17 +51,18 @@
       <div class="title-row">
         <h1>🐾 Hayvonlar ovozi</h1>
       </div>
-      <p class="hint">Hayvon rasmini bosing — ovozini eshiting!</p>
+      <p class="hint">Rasmni bosing — ovozini eshiting!</p>
       <div class="toolbar">
         <button id="game-toggle" class="mode-button" type="button">🎮 Hayvonni top</button>
         <button id="repeat-sound" class="mode-button secondary" type="button" hidden>🔊 Yana eshit</button>
       </div>
+      <div id="category-toolbar" class="toolbar" aria-label="Ovozlar turkumi"></div>
     </header>
     <p id="game-prompt" aria-live="polite"></p>
     <section id="grid" aria-label="Hayvonlar"></section>
     <p id="status" class="status-note" role="status" hidden></p>
     <footer>
-      40 ta hayvon ovozi. Eshitish uchun internet kerak 🔊
+      <span id="sound-count"></span> ovoz. Ko‘pchilik ovozlar internet orqali yuklanadi 🔊
       <p>Manbalar: boyqush — عثمان (CC BY-SA 4.0), kiyik — PJeganathan (CC BY-SA 4.0), asalari — Mysid (public domain), zaxira yozuv — Spanac (CC BY 3.0), kurka — Jonathon Jongsma (CC BY-SA 3.0), ilon — Wikimedia Commons (public domain), tuya — SoundDino (haqiqiy tuya chaqiruvi), maymun — Kai Medina (CC BY-SA 4.0).</p>
       <p>Yangi ovozlar: <a href="https://commons.wikimedia.org/wiki/File:Pionus_menstruus_-_Blue-headed_Parrot_XC251378.mp3">to‘tiqush — Niels Krabbe (CC BY-SA 4.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:Corvus_corone_-_Carrion_Crow_XC491193.mp3">qarg‘a — Marie-Lan Taÿ Pamart (CC BY-SA 4.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:Black_woodpecker_Dryocopus_martius,_flying_call.ogg">qizilishton — Alexander Kürthy (CC BY-SA 4.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:MalePeacockCall.ogg">tovus — Perlscrypt (CC BY-SA 3.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg">pingvin — Mikeybear (CC BY 3.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:Indian_Palm_Squirrel_-_chip_chip_chip_sound.ogg">olmaxon — Manojk (CC BY-SA 3.0)</a>.</p>
     </footer>
@@ -66,7 +70,7 @@
   <script>
     const ARCHIVE = 'https://archive.org/download/various-animal-sounds/';
     const ANIMALS = [
-      { name: 'Mushuk', emoji: '🐱', file: 'cat-miaw-38311.mp3', alternatives: ['cat-purr-6164.mp3'] },
+      { name: 'Mushuk', emoji: '🐱', category: 'Hayvonlar', file: 'cat-miaw-38311.mp3', alternatives: ['cat-purr-6164.mp3'] },
       { name: 'It', emoji: '🐶', file: 'dog-bark-31470.mp3', alternatives: ['dog-29387.mp3', 'barking-3-47779.mp3'] },
       { name: 'Sigir', emoji: '🐮', file: 'mixkit-cow-moo-1744.mp3', alternatives: ['mixkit-cow-single-moo-1747.mp3'] },
       { name: 'Qo‘y', emoji: '🐑', file: 'mixkit-sheep-sounds-1741.mp3', alternatives: ['flock-of-sheep-in-park-english-garden-in-munich-19201.mp3'] },
@@ -105,13 +109,48 @@
       { name: 'Jirafa', emoji: '🦒', sound: 'https://upload.wikimedia.org/wikipedia/commons/a/a8/Giraffe_Hum.oga' },
       { name: 'Dengiz cho‘chqasi', emoji: '🐹', file: 'guineapig-47614.mp3' },
       { name: 'Chivin', emoji: '🦟', file: 'mosquito-29483.mp3' },
-      { name: 'Begemot', emoji: '🦛', sound: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/Hippopotamus_sound_effect.wav/Hippopotamus_sound_effect.wav.mp3' }
+      { name: 'Begemot', emoji: '🦛', sound: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/Hippopotamus_sound_effect.wav/Hippopotamus_sound_effect.wav.mp3' },
+      { name: 'Mashina', emoji: '🚗', category: 'Mashinalar', tone: { start: 110, end: 55, duration: 1.8, type: 'sawtooth' } },
+      { name: 'Avtobus', emoji: '🚌', category: 'Mashinalar', tone: { start: 150, end: 80, duration: 1.8, type: 'square' } },
+      { name: 'Poyezd', emoji: '🚆', category: 'Mashinalar', tone: { start: 90, end: 180, duration: 2.2, type: 'sawtooth' } },
+      { name: 'Samolyot', emoji: '✈️', category: 'Mashinalar', tone: { start: 140, end: 260, duration: 2.4, type: 'sawtooth' } },
+      { name: 'Sirenada mashina', emoji: '🚑', category: 'Mashinalar', tone: { start: 700, end: 1100, duration: 1.5, type: 'square', repeat: 3 } },
+      { name: 'Velosiped', emoji: '🚲', category: 'Mashinalar', tone: { start: 500, end: 500, duration: 0.15, type: 'sine', repeat: 4 } },
+      { name: 'Motosikl', emoji: '🏍️', category: 'Mashinalar', tone: { start: 75, end: 130, duration: 1.8, type: 'square' } },
+      { name: 'Kema', emoji: '🚢', category: 'Mashinalar', tone: { start: 55, end: 55, duration: 2.2, type: 'square' } },
+      { name: 'Chaqaloq yig‘layapti', emoji: '😢', category: 'Chaqaloq', tone: { start: 900, end: 360, duration: 1.8, type: 'triangle', repeat: 2 } },
+      { name: 'Chaqaloq kuladi', emoji: '😄', category: 'Chaqaloq', tone: { start: 420, end: 620, duration: 0.35, type: 'sine', repeat: 4 } },
+      { name: 'Chaqaloq gudaklaydi', emoji: '🍼', category: 'Chaqaloq', tone: { start: 260, end: 420, duration: 0.7, type: 'sine', repeat: 3 } },
+      { name: 'Qiyqiriq', emoji: '😮', category: 'Chaqaloq', tone: { start: 600, end: 950, duration: 0.8, type: 'triangle', repeat: 2 } },
+      { name: 'Hichki', emoji: '🤭', category: 'Chaqaloq', tone: { start: 300, end: 180, duration: 0.18, type: 'sine', repeat: 3 } },
+      { name: 'Uxlash', emoji: '😴', category: 'Chaqaloq', tone: { start: 180, end: 120, duration: 1.2, type: 'sine' } },
+      { name: 'Yomg‘ir', emoji: '🌧️', category: 'Tabiat', tone: { start: 1800, end: 900, duration: 2.2, type: 'triangle', repeat: 5 } },
+      { name: 'Momoqaldiroq', emoji: '⚡', category: 'Tabiat', tone: { start: 80, end: 25, duration: 1.6, type: 'sawtooth' } },
+      { name: 'Shamol', emoji: '🌬️', category: 'Tabiat', tone: { start: 250, end: 90, duration: 2.4, type: 'triangle' } },
+      { name: 'Dengiz', emoji: '🌊', category: 'Tabiat', tone: { start: 130, end: 230, duration: 2.2, type: 'triangle', repeat: 2 } },
+      { name: 'O‘rmon', emoji: '🌳', category: 'Tabiat', tone: { start: 1800, end: 2200, duration: 0.12, type: 'sine', repeat: 8 } },
+      { name: 'Ariq suvi', emoji: '💧', category: 'Tabiat', tone: { start: 900, end: 1200, duration: 0.18, type: 'sine', repeat: 6 } },
+      { name: 'O‘t yong‘ini', emoji: '🔥', category: 'Tabiat', tone: { start: 1900, end: 600, duration: 1.8, type: 'sawtooth' } },
+      { name: 'Eshik', emoji: '🚪', category: 'Uy-ro‘zg‘or', tone: { start: 180, end: 70, duration: 0.45, type: 'square' } },
+      { name: 'Qo‘ng‘iroq', emoji: '🔔', category: 'Uy-ro‘zg‘or', tone: { start: 880, end: 440, duration: 1.2, type: 'sine', repeat: 3 } },
+      { name: 'Budilnik', emoji: '⏰', category: 'Uy-ro‘zg‘or', tone: { start: 1000, end: 1000, duration: 0.2, type: 'square', repeat: 6 } },
+      { name: 'Soat', emoji: '🕰️', category: 'Uy-ro‘zg‘or', tone: { start: 1500, end: 1500, duration: 0.08, type: 'triangle', repeat: 4 } },
+      { name: 'Krujka', emoji: '☕', category: 'Uy-ro‘zg‘or', tone: { start: 800, end: 300, duration: 0.15, type: 'triangle', repeat: 3 } },
+      { name: 'Suv oqishi', emoji: '🚰', category: 'Uy-ro‘zg‘or', tone: { start: 1100, end: 400, duration: 1.8, type: 'triangle', repeat: 2 } },
+      { name: 'Changyutgich', emoji: '🧹', category: 'Uy-ro‘zg‘or', tone: { start: 100, end: 300, duration: 1.8, type: 'sawtooth' } },
+      { name: 'Truba', emoji: '🎺', category: 'Musiqa', tone: { start: 392, end: 523, duration: 1.2, type: 'square' } },
+      { name: 'Pianino', emoji: '🎹', category: 'Musiqa', tone: { start: 262, end: 262, duration: 0.35, type: 'triangle', repeat: 4 } },
+      { name: 'Gitar', emoji: '🎸', category: 'Musiqa', tone: { start: 196, end: 196, duration: 0.7, type: 'sawtooth', repeat: 3 } },
+      { name: 'Baraban', emoji: '🥁', category: 'Musiqa', tone: { start: 120, end: 45, duration: 0.18, type: 'square', repeat: 5 } },
+      { name: 'Quvonch qo‘shiqlari', emoji: '🎶', category: 'Musiqa', tone: { start: 262, end: 523, duration: 1.6, type: 'sine', repeat: 2 } },
+      { name: 'Qo‘l qarsaklari', emoji: '👏', category: 'Musiqa', tone: { start: 800, end: 200, duration: 0.08, type: 'square', repeat: 6 } }
     ].map(animal => ({
       ...animal,
+      category: animal.category || 'Hayvonlar',
       sources: [
-        animal.sound || ARCHIVE + encodeURIComponent(animal.file),
+        animal.sound || (animal.file ? ARCHIVE + encodeURIComponent(animal.file) : null),
         ...(animal.alternatives || []).map(source => source.startsWith('http') ? source : ARCHIVE + encodeURIComponent(source))
-      ]
+      ].filter(Boolean)
     }));
 
     const grid = document.getElementById('grid');
@@ -119,6 +158,7 @@
     const prompt = document.getElementById('game-prompt');
     const gameToggle = document.getElementById('game-toggle');
     const repeatButton = document.getElementById('repeat-sound');
+    const categoryToolbar = document.getElementById('category-toolbar');
     const audioCache = new Map();
     let gameMode = false;
     let currentRound = null;
@@ -126,6 +166,8 @@
     let currentButton = null;
     let advanceTimer = null;
     let playbackToken = 0;
+    let selectedCategory = 'Barchasi';
+    let synthNodes = [];
 
     function getAudio(source) {
       let audio = audioCache.get(source);
@@ -168,12 +210,56 @@
         try { currentAudio.currentTime = 0; } catch (_) {}
         currentAudio = null;
       }
+      synthNodes.forEach(node => {
+        try { node.stop(); } catch (_) {}
+      });
+      synthNodes = [];
       if (currentButton) currentButton.classList.remove('playing');
       currentButton = null;
     }
 
+    function playTone(animal, button, token) {
+      if (token !== playbackToken || !animal.tone) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const context = new AudioContext();
+      const profile = animal.tone;
+      const repeat = profile.repeat || 1;
+      const pieceDuration = profile.duration / repeat;
+      currentButton = button;
+      if (button) button.classList.add('playing');
+
+      for (let index = 0; index < repeat; index++) {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        const startAt = context.currentTime + index * pieceDuration;
+        oscillator.type = profile.type || 'sine';
+        oscillator.frequency.setValueAtTime(profile.start, startAt);
+        oscillator.frequency.exponentialRampToValueAtTime(Math.max(20, profile.end), startAt + pieceDuration);
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.18, startAt + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + pieceDuration);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(startAt);
+        oscillator.stop(startAt + pieceDuration);
+        synthNodes.push(oscillator);
+      }
+
+      setTimeout(() => {
+        if (token !== playbackToken) return;
+        if (button) button.classList.remove('playing');
+        if (currentButton === button) currentButton = null;
+        context.close();
+      }, profile.duration * 1000 + 100);
+    }
+
     function playSource(animal, button, sourceIndex, token) {
       if (token !== playbackToken) return;
+      if (!animal.sources.length) {
+        playTone(animal, button, token);
+        return;
+      }
       const audio = getAudio(animal.sources[sourceIndex]);
       try { audio.currentTime = 0; } catch (_) {}
       currentAudio = audio;
@@ -209,7 +295,10 @@
 
     function renderList() {
       grid.replaceChildren();
-      ANIMALS.forEach(animal => {
+      const visibleAnimals = selectedCategory === 'Barchasi'
+        ? ANIMALS
+        : ANIMALS.filter(animal => animal.category === selectedCategory);
+      visibleAnimals.forEach(animal => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'animal';
@@ -229,13 +318,37 @@
       return items;
     }
 
+    function renderCategories() {
+      const categories = ['Barchasi', ...new Set(ANIMALS.map(animal => animal.category))];
+      categoryToolbar.replaceChildren();
+      categories.forEach(category => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'category-button';
+        if (category === selectedCategory) button.classList.add('active');
+        button.textContent = category;
+        button.addEventListener('click', () => {
+          selectedCategory = category;
+          if (gameMode) gameToggle.click();
+          renderCategories();
+          renderCategories();
+          renderList();
+          document.getElementById('sound-count').textContent = `${ANIMALS.length} ta`;
+        });
+        categoryToolbar.appendChild(button);
+      });
+    }
+
     function startRound() {
       clearTimeout(advanceTimer);
       stopAudio();
-      const correct = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
-      const choices = shuffle([correct, ...shuffle(ANIMALS.filter(a => a !== correct)).slice(0, 3)]);
+      const roundAnimals = selectedCategory === 'Barchasi'
+        ? ANIMALS
+        : ANIMALS.filter(animal => animal.category === selectedCategory);
+      const correct = roundAnimals[Math.floor(Math.random() * roundAnimals.length)];
+      const choices = shuffle([correct, ...shuffle(roundAnimals.filter(a => a !== correct)).slice(0, 3)]);
       currentRound = { correct, answered: false };
-      prompt.textContent = 'Qaysi hayvonning ovozi?';
+      prompt.textContent = 'Qaysi ovoz?';
       grid.replaceChildren();
       choices.forEach(animal => {
         const button = document.createElement('button');

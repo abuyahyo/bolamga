@@ -2,9 +2,9 @@
 
 <img src="assets/bolamga-logo.jpg" width="240" alt="Bolamga">
 
-# Hayvonlar ovozi
+# Ovozlar olami — Bolamga
 
-Bolalar uchun hayvonlarning rasmlari, ovozlari va “Hayvonni top” o‘yini.
+Bolalar uchun hayvonlar, mashinalar, chaqaloq, tabiat, uy-ro‘zg‘or va musiqa ovozlari.
 
 [Ilovani ochish](https://abuyahyo.github.io/bolamga/)
 
@@ -22,7 +22,8 @@ Ilova qobig‘i (sahifa, ikonkalar) oflayn saqlanadi; hayvon ovozlari esa intern
 
 ## Imkoniyatlar
 
-- 40 ta hayvon rasmi va ovozi
+- Ko‘p ovozli kategoriyalar
+- Mashinalar, tabiat, chaqaloq, uy-ro‘zg‘or va musiqa
 - Har bir ovozni alohida tinglash
 - “Hayvonni top” interaktiv o‘yini
 - Ovozlarni qayta tinglash
@@ -48,4 +49,4 @@ Ovozlar internet orqali uzoq manbalardan yuklanadi.
 
 ## English
 
-Hayvonlar ovozi is a simple Uzbek animal-sounds app for children. It includes 33 animals, an individual sound player, and a “find the animal” quiz. The app is a standalone HTML page and can run directly in a browser.
+Bolamga is a standalone Uzbek sound-discovery app for children. It includes animal, vehicle, nature, baby, household and musical sounds, plus a find-the-sound quiz.
