@@ -49,3 +49,9 @@ Ovozlar internet orqali uzoq manbalardan yuklanadi.
 ## English
 
 Bolamga is a standalone Uzbek sound-discovery app for children. It includes animal, vehicle, nature, baby, household and musical sounds, plus a find-the-sound quiz.
+
+
+## Офлайн ишлаш ва манбалар
+
+- Овозлар интернет орқали юкланади, шу сабабли аудио қисми интернетсиз ишламайди.
+- Овозлар манбаси ва лицензиясини муаллифлик ҳуқуқига мувофиқ кўрсатиб бориш тавсия этилади.
