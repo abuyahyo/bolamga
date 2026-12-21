@@ -102,14 +102,12 @@
       { name: 'Boyqush', emoji: '🦉', sound: 'https://upload.wikimedia.org/wikipedia/commons/9/94/Maghreb_owl_hooting.wav' },
       { name: 'Delfin', emoji: '🐬', sound: 'https://upload.wikimedia.org/wikipedia/commons/5/5a/161691_felixblume_dolphin-screaming-underwater-in-caribbean-sea-mexico.wav' },
       { name: 'Chigirtka', emoji: '🦗', sound: 'https://upload.wikimedia.org/wikipedia/commons/0/0d/Field_cricket_unedited.ogg' },
-      { name: 'Kit', emoji: '🐋', sound: 'https://upload.wikimedia.org/wikipedia/commons/7/77/Blue_Whale_NE_Pacific_1x.oga' },
       { name: 'Ilon', emoji: '🐍', sound: 'https://upload.wikimedia.org/wikipedia/commons/2/22/Rattlesnake.ogg' },
       { name: 'Asalari', emoji: '🐝', sound: 'https://upload.wikimedia.org/wikipedia/commons/c/ca/Bombus_buzz.ogg', alternatives: ['https://upload.wikimedia.org/wikipedia/commons/0/0f/Bee_buzzing_sound_%28animal_noises%29.opus'] },
       { name: 'Kurka', emoji: '🦃', sound: 'https://upload.wikimedia.org/wikipedia/commons/3/35/Meleagris_gallopavo_-_Wild_Turkey_XC134155.ogg' },
       { name: 'To‘tiqush', emoji: '🦜', sound: 'https://upload.wikimedia.org/wikipedia/commons/5/5a/Pionus_menstruus_-_Blue-headed_Parrot_XC251378.mp3' },
       { name: 'Qarg‘a', emoji: '🐦‍⬛', sound: 'https://upload.wikimedia.org/wikipedia/commons/f/fc/Corvus_corone_-_Carrion_Crow_XC491193.mp3' },
       { name: 'Pingvin', emoji: '🐧', sound: 'https://upload.wikimedia.org/wikipedia/commons/5/5a/20091121_Little_Penguin_calls_at_St_Kilda_Breakwater.ogg' },
-      { name: 'Olmaxon', emoji: '🐿️', sound: 'https://upload.wikimedia.org/wikipedia/commons/6/65/Indian_Palm_Squirrel_-_chip_chip_chip_sound.ogg' },
       { name: 'Tuya', emoji: '🐪', sound: 'https://sounddino.com/mp3/74/the-cry-of-a-real-camel.mp3', alternatives: ['https://sounddino.com/mp3/18/camel-growls.mp3', 'https://sounddino.com/mp3/30/camel.mp3'] },
       { name: 'Yo‘lbars', emoji: '🐯', sound: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/Tiger_sound_effect.wav/Tiger_sound_effect.wav.mp3' },
       { name: 'Muhr', emoji: '🦭', file: 'sound-of-a-seal-14648.mp3' },
@@ -120,7 +118,6 @@
       { name: 'Avtobus', emoji: '🚌', category: 'Mashinalar', sound: 'https://cdn.freesound.org/previews/263/263623_4536481-hq.mp3' },
       { name: 'Poyezd', emoji: '🚆', category: 'Mashinalar', sound: 'https://archive.org/download/train_709/trains003.mp3' },
       { name: 'Militsiya mashinasi', emoji: '🚓', category: 'Mashinalar', sound: 'https://cdn.freesound.org/previews/536/536773_1415754-hq.mp3' },
-      { name: 'Mashina signali', emoji: '🛞', category: 'Mashinalar', sound: 'https://cdn.freesound.org/previews/254/254678_1835926-hq.mp3' },
       { name: 'Chaqaloq kulyapti', emoji: '👶', category: 'Chaqaloq', sound: 'https://cdn.freesound.org/previews/110/110392_1930766-hq.mp3' },
       { name: 'Chaqaloq yig‘layapti', emoji: '😢', category: 'Chaqaloq', sound: 'https://archive.org/download/new-born-baby-crying-sound-effects_202308/New-Born-Baby-Crying-sound-effects.mp3' },
       { name: 'Eshik qo‘ng‘irog‘i', emoji: '🔔', category: 'Uy-ro‘zg‘or', sound: 'https://archive.org/download/old-fashioned-door-bell/doorbell.mp3' },
@@ -318,7 +315,7 @@
         button.type = 'button';
         button.className = 'animal';
         button.setAttribute('aria-label', 'Hayvonni tanlang');
-        button.innerHTML = `<span class="picture" aria-hidden="true">${animal.emoji}</span><span class="name">?</span>`;
+        button.innerHTML = `${renderCardVisual(animal)}<span class="name">?</span>`;
         prepareButton(button, animal);
         button.addEventListener('click', () => chooseAnimal(animal, button));
         grid.appendChild(button);
