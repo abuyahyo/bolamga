@@ -2,7 +2,7 @@
 // Caches the app shell (page, manifest, icons) so the app opens offline.
 // Animal sounds stay on the network: they come from other sites and are too
 // large to cache here.
-const CACHE = 'bolamga-v5';
+const CACHE = 'bolamga-v7';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -28,7 +28,26 @@ const ASSETS = [
   './assets/audio/sonlar/70.mp3',
   './assets/audio/sonlar/80.mp3',
   './assets/audio/sonlar/90.mp3',
-  './assets/audio/sonlar/100.mp3'
+  './assets/audio/sonlar/100.mp3',
+  './assets/images/sonlar/1.webp',
+  './assets/images/sonlar/2.webp',
+  './assets/images/sonlar/3.webp',
+  './assets/images/sonlar/4.webp',
+  './assets/images/sonlar/5.webp',
+  './assets/images/sonlar/6.webp',
+  './assets/images/sonlar/7.webp',
+  './assets/images/sonlar/8.webp',
+  './assets/images/sonlar/9.webp',
+  './assets/images/sonlar/10.webp',
+  './assets/images/sonlar/20.webp',
+  './assets/images/sonlar/30.webp',
+  './assets/images/sonlar/40.webp',
+  './assets/images/sonlar/50.webp',
+  './assets/images/sonlar/60.webp',
+  './assets/images/sonlar/70.webp',
+  './assets/images/sonlar/80.webp',
+  './assets/images/sonlar/90.webp',
+  './assets/images/sonlar/100.webp'
 ];
 
 self.addEventListener('install', event => {

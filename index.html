@@ -43,6 +43,19 @@
     @media (min-width: 560px) { #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; } }
     @media (min-width: 800px) { #grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+      .number-img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 4px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.14));
+      transition: transform 0.12s ease;
+    }
+    .animal:active .number-img,
+    .animal.playing .number-img {
+      transform: scale(0.93);
+    }
   </style>
 </head>
 <body>
@@ -236,6 +249,13 @@
       playSource(animal, button, 0, playbackToken);
     }
 
+    function renderCardVisual(animal) {
+      if (animal.category !== 'Sonlar') {
+        return `<span class="picture" aria-hidden="true">${animal.emoji}</span>`;
+      }
+      return `<img class="number-img" src="./assets/images/sonlar/${animal.emoji}.webp" alt="${animal.name}" loading="lazy">`;
+    }
+
     function renderList() {
       grid.replaceChildren();
       const visibleAnimals = selectedCategory === 'Barchasi'
@@ -246,7 +266,7 @@
         button.type = 'button';
         button.className = 'animal';
         button.setAttribute('aria-label', animal.name + ' ovozini eshitish');
-        button.innerHTML = `<span class="picture" aria-hidden="true">${animal.emoji}</span><span class="name">${animal.name}</span>`;
+        button.innerHTML = `${renderCardVisual(animal)}<span class="name">${animal.name}</span>`;
         prepareButton(button, animal);
         button.addEventListener('click', () => playAnimal(animal, button));
         grid.appendChild(button);
