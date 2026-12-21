@@ -43,59 +43,6 @@
     @media (min-width: 560px) { #grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; } }
     @media (min-width: 800px) { #grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
-  
-    .number-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 4px;
-    }
-    .number-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 68px;
-      height: 68px;
-      padding: 0 14px;
-      border-radius: 22px;
-      color: #fff;
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
-      box-shadow: 0 5px 0 var(--num-shade, rgba(0, 0, 0, 0.2)), 0 8px 14px rgba(0, 0, 0, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.35);
-      background: var(--num-bg, linear-gradient(145deg, #ff7070, #e53935));
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .number-badge.wide {
-      font-size: 32px;
-      min-width: 82px;
-      height: 62px;
-    }
-    .animal:active .number-badge,
-    .animal.playing .number-badge {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--num-shade, rgba(0, 0, 0, 0.2)), 0 3px 6px rgba(0, 0, 0, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.35);
-    }
-    .count-dots {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px;
-      max-width: 64px;
-      min-height: 9px;
-    }
-    .count-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--dot-color, #e53935);
-      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.2);
-    }
   </style>
 </head>
 <body>
@@ -289,42 +236,6 @@
       playSource(animal, button, 0, playbackToken);
     }
 
-    const NUMBER_THEMES = {
-      '1':   ['#ff6b6b', '#e53935', '#b71c1c'],
-      '2':   ['#4dabf7', '#1c7ed6', '#1864ab'],
-      '3':   ['#51cf66', '#2b8a3e', '#1b5e20'],
-      '4':   ['#ff922b', '#e8590c', '#bf360c'],
-      '5':   ['#cc5de8', '#9c36b5', '#6a1b9a'],
-      '6':   ['#20c997', '#099268', '#087f5b'],
-      '7':   ['#f06595', '#c2255c', '#880e4f'],
-      '8':   ['#3bc9db', '#0b7285', '#0c5460'],
-      '9':   ['#94d82d', '#5c940d', '#3b6600'],
-      '10':  ['#ffd43b', '#f08c00', '#b86200'],
-      '20':  ['#748ffc', '#3b5bdb', '#2742a8'],
-      '30':  ['#ff8787', '#c92a2a', '#8e1b1b'],
-      '40':  ['#38d9a9', '#0ca678', '#077a58'],
-      '50':  ['#ffa94d', '#d9480f', '#a6340a'],
-      '60':  ['#da77f2', '#862e9c', '#5f1e70'],
-      '70':  ['#4dabf7', '#1971c2', '#13548f'],
-      '80':  ['#f783ac', '#a61e4d', '#781437'],
-      '90':  ['#69db7c', '#2f9e44', '#1f702f'],
-      '100': ['#ff6b6b', '#d9480f', '#8f2d08']
-    };
-
-    function renderCardVisual(animal) {
-      if (animal.category !== 'Sonlar') {
-        return `<span class="picture" aria-hidden="true">${animal.emoji}</span>`;
-      }
-      const val = String(animal.emoji);
-      const n = Number(val);
-      const [c1, c2, shade] = NUMBER_THEMES[val] || ['#4dabf7', '#1c7ed6', '#1864ab'];
-      const wide = val.length >= 2 ? ' wide' : '';
-      const dots = n >= 1 && n <= 10
-        ? `<span class="count-dots">${`<span class="count-dot" style="--dot-color:${c2}"></span>`.repeat(n)}</span>`
-        : '';
-      return `<span class="number-wrap" aria-hidden="true"><span class="number-badge${wide}" style="--num-bg:linear-gradient(145deg,${c1},${c2});--num-shade:${shade}">${val}</span>${dots}</span>`;
-    }
-
     function renderList() {
       grid.replaceChildren();
       const visibleAnimals = selectedCategory === 'Barchasi'
@@ -335,7 +246,7 @@
         button.type = 'button';
         button.className = 'animal';
         button.setAttribute('aria-label', animal.name + ' ovozini eshitish');
-        button.innerHTML = `${renderCardVisual(animal)}<span class="name">${animal.name}</span>`;
+        button.innerHTML = `<span class="picture" aria-hidden="true">${animal.emoji}</span><span class="name">${animal.name}</span>`;
         prepareButton(button, animal);
         button.addEventListener('click', () => playAnimal(animal, button));
         grid.appendChild(button);
