@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Bolamga">
-  <title>Bolamga — Ovozlar olami 🐾</title>
+  <title>Bolamga — Ovozlar olami </title>
   <style>
     :root { color-scheme: light; font-family: "Trebuchet MS", system-ui, sans-serif; background: #fff8df; color: #263238; }
     * { box-sizing: border-box; touch-action: manipulation; }
@@ -62,7 +62,7 @@
   <main>
     <header>
       <div class="title-row">
-        <h1>🐾 Ovozlar</h1>
+        <h1>Ovozlar</h1>
       </div>
       <p class="hint">Rasmni bosing — ovozini eshiting!</p>
       <div class="toolbar">
@@ -75,7 +75,6 @@
     <section id="grid" aria-label="Hayvonlar"></section>
     <p id="status" class="status-note" role="status" hidden></p>
     <footer>
-      <span id="sound-count"></span> ovoz. Ko‘pchilik ovozlar internet orqali yuklanadi 🔊
     </footer>
   </main>
   <script>
@@ -293,7 +292,6 @@
           renderCategories();
           renderCategories();
           renderList();
-          document.getElementById('sound-count').textContent = `${ANIMALS.length} ta`;
         });
         categoryToolbar.appendChild(button);
       });
