@@ -2,7 +2,7 @@
 // Caches the app shell (page, manifest, icons) so the app opens offline.
 // Animal sounds stay on the network: they come from other sites and are too
 // large to cache here.
-const CACHE = 'bolamga-v19';
+const CACHE = 'bolamga-v20';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -59,9 +59,7 @@ const ASSETS = [
   './assets/images/sozlar/quloq.webp',
   './assets/images/sozlar/burun.webp',
   './assets/images/sozlar/qol.webp',
-  './assets/images/sozlar/oyoq.webp',
-  './assets/audio/sozlar/shar.mp3',
-  './assets/images/sozlar/shar.webp'
+  './assets/images/sozlar/oyoq.webp'
 ];
 
 self.addEventListener('install', event => {
