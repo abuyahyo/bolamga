@@ -2,7 +2,7 @@
 // Caches the app shell (page, manifest, icons) so the app opens offline.
 // Animal sounds stay on the network: they come from other sites and are too
 // large to cache here.
-const CACHE = 'bolamga-v12';
+const CACHE = 'bolamga-v13';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -29,7 +29,37 @@ const ASSETS = [
   './assets/images/sonlar/7.webp',
   './assets/images/sonlar/8.webp',
   './assets/images/sonlar/9.webp',
-  './assets/images/sonlar/10.webp'
+  './assets/images/sonlar/10.webp',
+  './assets/audio/sozlar/suv.mp3',
+  './assets/audio/sozlar/sut.mp3',
+  './assets/audio/sozlar/choy.mp3',
+  './assets/audio/sozlar/non.mp3',
+  './assets/audio/sozlar/qoshiq.mp3',
+  './assets/audio/sozlar/olma.mp3',
+  './assets/audio/sozlar/osh.mp3',
+  './assets/audio/sozlar/tuxum.mp3',
+  './assets/audio/sozlar/banan.mp3',
+  './assets/audio/sozlar/stakan.mp3',
+  './assets/audio/sozlar/koz.mp3',
+  './assets/audio/sozlar/quloq.mp3',
+  './assets/audio/sozlar/burun.mp3',
+  './assets/audio/sozlar/qol.mp3',
+  './assets/audio/sozlar/oyoq.mp3',
+  './assets/images/sozlar/suv.webp',
+  './assets/images/sozlar/sut.webp',
+  './assets/images/sozlar/choy.webp',
+  './assets/images/sozlar/non.webp',
+  './assets/images/sozlar/qoshiq.webp',
+  './assets/images/sozlar/olma.webp',
+  './assets/images/sozlar/osh.webp',
+  './assets/images/sozlar/tuxum.webp',
+  './assets/images/sozlar/banan.webp',
+  './assets/images/sozlar/stakan.webp',
+  './assets/images/sozlar/koz.webp',
+  './assets/images/sozlar/quloq.webp',
+  './assets/images/sozlar/burun.webp',
+  './assets/images/sozlar/qol.webp',
+  './assets/images/sozlar/oyoq.webp'
 ];
 
 self.addEventListener('install', event => {
