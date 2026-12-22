@@ -132,6 +132,21 @@
       { name: 'Sakkiz', emoji: '8', category: 'Sonlar', sound: './assets/audio/sonlar/8.mp3' },
       { name: 'To‘qqiz', emoji: '9', category: 'Sonlar', sound: './assets/audio/sonlar/9.mp3' },
       { name: 'O‘n', emoji: '10', category: 'Sonlar', sound: './assets/audio/sonlar/10.mp3' },
+      { name: 'Suv', emoji: 'suv', image: './assets/images/sozlar/suv.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/suv.mp3' },
+      { name: 'Sut', emoji: 'sut', image: './assets/images/sozlar/sut.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/sut.mp3' },
+      { name: 'Choy', emoji: 'choy', image: './assets/images/sozlar/choy.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/choy.mp3' },
+      { name: 'Non', emoji: 'non', image: './assets/images/sozlar/non.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/non.mp3' },
+      { name: 'Qoshiq', emoji: 'qoshiq', image: './assets/images/sozlar/qoshiq.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/qoshiq.mp3' },
+      { name: 'Olma', emoji: 'olma', image: './assets/images/sozlar/olma.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/olma.mp3' },
+      { name: 'Osh', emoji: 'osh', image: './assets/images/sozlar/osh.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/osh.mp3' },
+      { name: 'Tuxum', emoji: 'tuxum', image: './assets/images/sozlar/tuxum.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/tuxum.mp3' },
+      { name: 'Banan', emoji: 'banan', image: './assets/images/sozlar/banan.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/banan.mp3' },
+      { name: 'Stakan', emoji: 'stakan', image: './assets/images/sozlar/stakan.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/stakan.mp3' },
+      { name: 'Ko‘z', emoji: 'koz', image: './assets/images/sozlar/koz.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/koz.mp3' },
+      { name: 'Quloq', emoji: 'quloq', image: './assets/images/sozlar/quloq.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/quloq.mp3' },
+      { name: 'Burun', emoji: 'burun', image: './assets/images/sozlar/burun.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/burun.mp3' },
+      { name: 'Qo‘l', emoji: 'qol', image: './assets/images/sozlar/qol.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/qol.mp3' },
+      { name: 'Oyoq', emoji: 'oyoq', image: './assets/images/sozlar/oyoq.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/oyoq.mp3' }
     ].map(animal => ({
       ...animal,
       category: animal.category || 'Hayvonlar',
@@ -266,23 +281,7 @@
     function shuffle(items) {
       for (let i = items.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [items[i], items[j]] = [items[j], items[i],
-      { name: 'Suv', emoji: 'suv', image: './assets/images/sozlar/suv.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/suv.mp3' },
-      { name: 'Sut', emoji: 'sut', image: './assets/images/sozlar/sut.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/sut.mp3' },
-      { name: 'Choy', emoji: 'choy', image: './assets/images/sozlar/choy.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/choy.mp3' },
-      { name: 'Non', emoji: 'non', image: './assets/images/sozlar/non.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/non.mp3' },
-      { name: 'Qoshiq', emoji: 'qoshiq', image: './assets/images/sozlar/qoshiq.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/qoshiq.mp3' },
-      { name: 'Olma', emoji: 'olma', image: './assets/images/sozlar/olma.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/olma.mp3' },
-      { name: 'Osh', emoji: 'osh', image: './assets/images/sozlar/osh.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/osh.mp3' },
-      { name: 'Tuxum', emoji: 'tuxum', image: './assets/images/sozlar/tuxum.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/tuxum.mp3' },
-      { name: 'Banan', emoji: 'banan', image: './assets/images/sozlar/banan.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/banan.mp3' },
-      { name: 'Stakan', emoji: 'stakan', image: './assets/images/sozlar/stakan.webp', category: 'Dasturxon', sound: './assets/audio/sozlar/stakan.mp3' },
-      { name: 'Ko‘z', emoji: 'koz', image: './assets/images/sozlar/koz.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/koz.mp3' },
-      { name: 'Quloq', emoji: 'quloq', image: './assets/images/sozlar/quloq.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/quloq.mp3' },
-      { name: 'Burun', emoji: 'burun', image: './assets/images/sozlar/burun.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/burun.mp3' },
-      { name: 'Qo‘l', emoji: 'qol', image: './assets/images/sozlar/qol.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/qol.mp3' },
-      { name: 'Oyoq', emoji: 'oyoq', image: './assets/images/sozlar/oyoq.webp', category: 'Tana a’zolari', sound: './assets/audio/sozlar/oyoq.mp3' }
-    ];
+        [items[i], items[j]] = [items[j], items[i]];
       }
       return items;
     }

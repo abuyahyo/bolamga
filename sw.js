@@ -2,7 +2,7 @@
 // Caches the app shell (page, manifest, icons) so the app opens offline.
 // Animal sounds stay on the network: they come from other sites and are too
 // large to cache here.
-const CACHE = 'bolamga-v13';
+const CACHE = 'bolamga-v14';
 const ASSETS = [
   './index.html',
   './manifest.json',
