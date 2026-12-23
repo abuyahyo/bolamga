@@ -1,57 +1,42 @@
 <div align="center">
 
-<img src="assets/bolamga-logo.jpg" width="240" alt="Bolamga">
+<img src="assets/bolamga-logo.jpg" width="200" alt="Bolamga">
 
 # Ovozlar olami — Bolamga
 
-Bolalar uchun hayvonlar, mashinalar, chaqaloq, tabiat va uy-ro‘zg‘or ovozlari.
+Bolalar uchun hayvonlar, mashinalar, chaqaloq, uy-ro‘zg‘or, kasb, dasturxon, tana a’zolari, so‘zlar va sonlar bo‘yicha tovushli oflayn PWA ilova.
 
-[Ilovani ochish](https://abuyahyo.github.io/bolamga/)
+[**Ilovani ochish → abuyahyo.github.io/bolamga**](https://abuyahyo.github.io/bolamga/)
 
 </div>
 
-## Bosh ekranga o‘rnatish (PWA)
-
-Sayt PWA sifatida ishlaydi — uni telefonning bosh ekraniga ilova ko‘rinishida o‘rnatish mumkin:
-
-1. Chrome bilan [abuyahyo.github.io/bolamga](https://abuyahyo.github.io/bolamga/) saytini oching.
-2. Brauzer menyusi (⋮) → **“Ilovani o‘rnatish”** yoki **“Bosh ekranga qo‘shish”**.
-3. Tasdiqlang — “Bolamga” ikonkasi bosh ekranda paydo bo‘ladi va to‘liq ekranda ochiladi.
-
-Ilova qobig‘i (sahifa, ikonkalar) oflayn saqlanadi; hayvon ovozlari esa internet orqali yuklanadi.
-
 ## Imkoniyatlar
 
-- Hayvonlar va boshqa real ovoz kategoriyalari
-- Har bir ovozni alohida tinglash
-- “Ovozni top” interaktiv o‘yini
-- Ovozlarni qayta tinglash
-- Mobil qurilmalar va klaviatura bilan foydalanishga moslashgan interfeys
+- **Turli toifalar:** Hayvonlar, Mashinalar, Chaqaloq, Uy-ro‘zg‘or, Kasb, Sonlar, Dasturxon va Tana a’zolari.
+- **Oflayn media (lokal):** `assets/audio/` (MP3) va `assets/images/` (512×512 shaffof WebP) fayllari `sw.js` (Service Worker) orqali keshlanadi.
+- **“Ovozni top” interaktiv o‘yini** va ovozlarni qayta tinglash.
+- **Bolalar uchun qulay mobil UX:** `manifest.json` (`"display": "fullscreen"`), tasodifiy *pinch-to-zoom* va *double-tap zoom* bloklangan.
+- **Bosh ekranga o‘rnatish (PWA):** Chrome menyusi (⋮) → **“Ilovani o‘rnatish”** yoki **“Bosh ekranga qo‘shish”**.
+
+## Fayllar tuzilishi
+
+| Fayl / papka | Vazifasi |
+| --- | --- |
+| `index.html` | Asosiy interfeys, toifalar, o‘yin va sensorli boshqaruv mantiqi |
+| `manifest.json` | PWA sozlamalari (`display: fullscreen`) |
+| `sw.js` | Lokal audio va rasmlar uchun oflayn Service Worker keshlash |
+| `assets/audio/sozlar/`, `sonlar/` | O‘zbekcha so‘zlar va sonlarning MP3 audio fayllari |
+| `assets/images/sozlar/`, `sonlar/` | 512×512 shaffof WebP rasmlari |
+| `assets/icon-*.png`, `icon-maskable-*.png` | PWA ilova ikonkalari (`192`/`512`) |
 
 ## Ishga tushirish
 
 ```bash
 git clone https://github.com/abuyahyo/bolamga.git
 cd bolamga
-# index.html faylini brauzerda oching
+python3 -m http.server 8000
 ```
-
-Ovozlar internet orqali uzoq manbalardan yuklanadi.
-
-## Tuzilish
-
-| Fayl | Vazifasi |
-|------|----------|
-| `index.html` | Ilovaning butun interfeysi, o‘yini va ovoz havolalari |
-| `assets/bolamga-logo.jpg` | Bolamga logosi |
-| `README.md` | Loyihaga doir ma’lumot |
 
 ## English
 
-Bolamga is a standalone Uzbek sound-discovery app for children. It includes animal, vehicle, nature, baby, household and musical sounds, plus a find-the-sound quiz.
-
-
-## Офлайн ишлаш ва манбалар
-
-- Овозлар интернет орқали юкланади, шу сабабли аудио қисми интернетсиз ишламайди.
-- Овозлар манбаси ва лицензиясини муаллифлик ҳуқуқига мувофиқ кўрсатиб бориш тавсия этилади.
+**Bolamga** is an offline-first Uzbek sound-discovery PWA for children featuring categories for animals, vehicles, everyday objects, professions, body parts, spoken Uzbek words, and numbers — built with vanilla HTML/CSS/JS, local MP3 audio, transparent 512×512 WebP images, Service Worker caching, and fullscreen mobile support.
